@@ -1,0 +1,5 @@
+config.json
+account.txt
+account2.txt
+node_modules/ 
+.env 
