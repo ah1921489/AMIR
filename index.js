@@ -1,5 +1,5 @@
 const fs = require("fs");
-const login = require("@dongdev/fca-unofficial");
+const login = require("fca-nx");
 
 const REACTION = "❤️";   // love react
 const MAX = 30;          // ekbare max koyta message e react dibe
@@ -40,9 +40,9 @@ login({ appState }, (err, api) => {
 
       targets.forEach((msg, i) => {
         setTimeout(() => {
-          api.setMessageReaction(REACTION, msg.messageID, (e) => {
+          api.setMessageReaction(REACTION, msg.messageID, event.threadID, (e) => {
             if (e) console.error("React error:", e);
-          }, true);
+          }, true)?.catch(() => {}); // error is already logged above
         }, i * DELAY_MS);
       });
     });
